@@ -1,0 +1,9 @@
+.irhis-listing-search[hidden], .prop-card[data-irhis-filter-hidden], .coming__card[data-irhis-filter-hidden] { display: none !important; }
+.irhis-listing-search { max-width: 1120px; margin: 24px auto; padding: 0 24px; color: #0b2c3d; font: inherit; }
+.irhis-listing-search label { display: block; font-weight: 700; margin-bottom: 8px; }
+.irhis-search-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.irhis-search-row input { flex: 1 1 220px; min-width: 0; max-width: 560px; padding: 12px 14px; border: 1px solid #687c86; border-radius: 4px; font: inherit; color: #0b2c3d; background: #fff; }
+.irhis-search-row button { padding: 12px 18px; border: 1px solid #0b2c3d; border-radius: 4px; color: #0b2c3d; background: #fff; font: inherit; cursor: pointer; }
+.irhis-search-row button:disabled { opacity: .55; cursor: default; }
+.irhis-search-row :focus-visible { outline: 3px solid #0b2c3d; outline-offset: 3px; }
+.irhis-listing-search p { margin: 8px 0 0; font-size: .9rem; }

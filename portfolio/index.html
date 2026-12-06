@@ -983,6 +983,7 @@ text-align: center;
 @media (max-width: 1024px) { footer { padding: 48px 36px 0; } .footer-grid { gap: 2.5rem; } }
 @media (max-width: 768px) { footer { padding: 36px 16px 0; } .footer-grid { grid-template-columns: 1fr; gap: 1.75rem; } .footer-tag { max-width: 100%; } }
 </style>
+<link rel="stylesheet" href="/assets/irhis-listing-search.css">
 </head>
 <body>
 <nav>
@@ -1014,6 +1015,15 @@ text-align: center;
 <h1 class="page-hero__title">Explore Our Full Property Portfolio</h1>
 <p class="page-hero__sub">See all homes across the IRHIS portfolio, from current listings to leased properties.</p>
 </section>
+<form id="irhis-listing-search" class="irhis-listing-search" role="search" hidden>
+  <label for="irhis-property-query">Search properties</label>
+  <div class="irhis-search-row">
+    <input id="irhis-property-query" type="search" placeholder="Address, city or property type" autocomplete="off" aria-describedby="irhis-property-note irhis-property-results">
+    <button id="irhis-property-clear" type="button">Clear search</button>
+  </div>
+  <p id="irhis-property-note">Search the portfolio below. A listing is not necessarily available for rent.</p>
+  <p id="irhis-property-results" role="status" aria-live="polite"></p>
+</form>
 <!-- FEATURED PROPERTIES — Wilmore + Corry -->
 <section class="featured">
 <div class="featured__wrap">
@@ -1655,5 +1665,6 @@ onerror="this.style.display='none'">
   if (overlay) overlay.addEventListener('click', closeDrawer);
 })();
 </script>
+<script src="/assets/irhis-listing-search.js" defer></script>
 </body>
 </html>
