@@ -50,7 +50,7 @@ function checkoutReturnBaseUrl() {
 }
 
 const SUPABASE_URL = 'https://dzhdwremvptmtacvmxlq.supabase.co';
-const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImR6aGR3cmVtdnB0bXRhY3ZteGxxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI5NDg2MDgsImV4cCI6MjA5ODUyNDYwOH0.xb_yw_w3AIpzn-cVZTm_1iqY-IE99oJxSnaa6jMExDQ';
+const SUPABASE_KEY = 'sb_publishable_o1_z3RyBQlz5KRpMPSF83A_ux7nAc2y';
 
 async function supabaseRequest(path, token) {
   const response = await fetch(`${SUPABASE_URL}${path}`, {
