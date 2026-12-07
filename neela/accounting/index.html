@@ -313,6 +313,11 @@
     document.getElementById('sum-credit').textContent = fmt(totalCredit);
   }
 
+  // Treat database-derived strings as text, not executable markup.
+  function escapeCell(value) {
+    return String(value ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+  }
+
   function renderTable(list) {
     // Highest amount owed first, then vacant properties at the bottom
     const sorted = [...list].sort((a, b) => {
@@ -329,7 +334,7 @@
       if (r.email === null) {
         tr.className = 'vacant-row';
         tr.innerHTML = `
-          <td data-label="Address">${r.address}</td>
+          <td data-label="Address">${escapeCell(r.address)}</td>
           <td data-label="Tenant">—</td>
           <td data-label="Monthly Rent">${fmt(r.monthly_rent)}</td>
           <td data-label="Balance">—</td>
@@ -341,8 +346,8 @@
         else if (r.balance < 0) { balClass = 'bal-credit'; statusText = 'Credit ' + fmt(Math.abs(r.balance)); statusColor = '#2a7a4b'; }
 
         tr.innerHTML = `
-          <td data-label="Address">${r.address}</td>
-          <td data-label="Tenant">${r.email}</td>
+          <td data-label="Address">${escapeCell(r.address)}</td>
+          <td data-label="Tenant">${escapeCell(r.email)}</td>
           <td data-label="Monthly Rent">${fmt(r.monthly_rent)}</td>
           <td data-label="Balance" class="${balClass}">${fmt(r.balance)}</td>
           <td data-label="Status" style="color:${statusColor};font-weight:700;">${statusText}</td>
@@ -364,8 +369,8 @@
       const owes = r.balance > 0;
       const tr = document.createElement('tr');
       tr.innerHTML = `
-        <td data-label="Address">${r.address}</td>
-        <td data-label="Former Tenant">${r.email || '—'}</td>
+        <td data-label="Address">${escapeCell(r.address)}</td>
+        <td data-label="Former Tenant">${escapeCell(r.email || '—')}</td>
         <td data-label="Balance" class="${owes ? 'bal-owed' : 'bal-credit'}">${fmt(Math.abs(r.balance))}</td>
         <td data-label="Status" style="color:${owes ? '#c0392b' : '#2a7a4b'};font-weight:700;">${owes ? 'Owes ' + fmt(r.balance) : 'Owed ' + fmt(Math.abs(r.balance)) + ' back'}</td>
       `;
