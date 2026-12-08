@@ -64,8 +64,27 @@
     return;
   }
   const property = fixed || requested;
+  // A fixed page with no query still needs its canonical property in the
+  // initial document URL. A validated alias must navigate, not just rewrite
+  // history: provider code can consult the original navigation URL.
+  const needsCanonicalNavigation = property && (values.length !== 1 || values[0] !== property);
   page.searchParams.delete(param);
   if (property) page.searchParams.set(param, property);
+  if (needsCanonicalNavigation) {
+    // Do not expose an iframe in the departing document. Avoid forwarding
+    // the old spelling in the referrer of the canonical navigation.
+    try {
+      const policy = document.createElement('meta');
+      policy.name = 'referrer';
+      policy.content = 'no-referrer';
+      document.head.appendChild(policy);
+      showBlocked('Opening the confirmed property link.');
+      window.location.replace(page.href);
+    } catch {
+      showBlocked('The property link could not be normalized safely. No form was loaded.');
+    }
+    return;
+  }
   try {
     if (page.href !== window.location.href) {
       window.history.replaceState(window.history.state, '', page.href);
@@ -90,4 +109,7 @@
   }
   frame.src = target.href;
   template.replaceWith(frame);
+  const provider = document.createElement('script');
+  provider.src = 'https://link.msgsndr.com/js/form_embed.js';
+  document.head.appendChild(provider);
 })();
